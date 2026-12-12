@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Ustası · Veri kaynakları ve lisanslar</title>
+<link rel="icon" href="ikon.png">
+<style>
+  :root { color-scheme: light dark; --ink: #1a1f26; --muted: #5b6673; --bg: #fbfaf7; --line: #e3e0d8; --accent: #c98a00; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eef2f6; --muted: #9aa7b4; --bg: #10151b; --line: #26303b; --accent: #ffb627; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  .date, .lang { color: var(--muted); font-size: 14px; }
+  .lang a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<section lang="tr">
+  <p class="lang"><a href="./">Metro Ustası</a> · <a href="#en" lang="en">English</a></p>
+  <h1>Veri kaynakları ve lisanslar</h1>
+  <p class="date">Son güncelleme: 12 Aralık 2026</p>
+
+  <h2>Harita</h2>
+  <p>Harita verisi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>, <a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a> ile.</p>
+  <ul>
+    <li><strong>Harita karoları:</strong> <a href="https://protomaps.com">Protomaps</a>'in OpenStreetMap'ten ürettiği herkese açık günlük dünya haritasından, değiştirilmeden kesilmiş İstanbul bölgesi (PMTiles biçiminde). Aynı dosya <code>pmtiles extract https://build.protomaps.com/&lt;tarih&gt;.pmtiles istanbul.pmtiles --bbox=28.45,40.75,29.55,41.35</code> komutuyla yeniden elde edilebilir. ODbL kapsamında, oyunun içindeki kopyasını isteyen herkese e-postayla da göndeririz.</li>
+    <li><strong>Su maskesi:</strong> Oyun mantığının kara ve suyu ayırmak için kullandığı ızgara, OpenStreetMap kıyı çizgisinden üretildi. ODbL ile buradan indirilebilir: <a href="veri/istanbul-su.bin">istanbul-su.bin</a> (zlib ile sıkıştırılmış 1512 × 1110 baytlık ızgara, satır satır; her hücre yaklaşık 50 m, 1 = su, 0 = kara).</li>
+    <li><strong>Harita görünümü:</strong> <a href="https://github.com/protomaps/basemaps">Protomaps Basemaps</a> (BSD-3-Clause), harita yazı tipi Noto Sans (SIL Open Font License).</li>
+  </ul>
+
+  <h2>Zemin yüksekliği</h2>
+  <p>Metro peron derinlikleri için kullanılan zemin yüksekliği, AWS Open Data'daki <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Mapzen) verisinden üretildi. Bu veri SRTM, GMTED2010, ETOPO1 ve EU-DEM gibi kaynaklardan derlenmiştir. EU-DEM için: <em>Produced using Copernicus data and information funded by the European Union - EU-DEM layers.</em></p>
+
+  <h2>Nüfus</h2>
+  <p>İlçe nüfusları kamuya açık 2023 istatistiklerine dayanan yaklaşık değerlerdir.</p>
+
+  <h2>Açık kaynak yazılımlar</h2>
+  <ul>
+    <li>MapLibre GL JS, PMTiles (BSD-3-Clause)</li>
+    <li>Capacitor, @capacitor-community/admob (MIT)</li>
+    <li>@capgo/native-purchases (Mozilla Public License 2.0; kaynak kodu <a href="https://github.com/Cap-go/capacitor-native-purchases">GitHub'da</a>)</li>
+    <li>Barlow ve Barlow Condensed yazı tipleri (SIL Open Font License 1.1)</li>
+  </ul>
+
+  <h2>İletişim</h2>
+  <p>Veri dosyalarını istemek ya da bir kaynak hakkında soru sormak için: <a href="mailto:discicengizhan@gmail.com">discicengizhan@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+  <h1>Data sources and licences</h1>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a>. The map tiles are an unmodified Istanbul extract of the public <a href="https://protomaps.com">Protomaps</a> daily build; we will also email the copy shipped in the game to anyone who asks. The land/water mask derived from the OpenStreetMap coastline is available here under the ODbL: <a href="veri/istanbul-su.bin">istanbul-su.bin</a> (zlib-compressed 1512 × 1110 byte grid, row by row, about 50 m per cell, 1 = water). Map style: Protomaps Basemaps (BSD-3-Clause), Noto Sans (OFL).</p>
+  <p>Ground elevation is derived from the Terrain Tiles dataset on AWS Open Data (Mapzen), compiled from SRTM, GMTED2010, ETOPO1 and EU-DEM. Produced using Copernicus data and information funded by the European Union - EU-DEM layers.</p>
+  <p>Open-source software: MapLibre GL JS and PMTiles (BSD-3-Clause), Capacitor and @capacitor-community/admob (MIT), @capgo/native-purchases (MPL-2.0), Barlow fonts (OFL 1.1). Contact: <a href="mailto:discicengizhan@gmail.com">discicengizhan@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
